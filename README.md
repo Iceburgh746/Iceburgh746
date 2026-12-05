@@ -7,10 +7,27 @@ Welcome to the **WRCX212 Radio Lab**. This repository collects practical radio-f
 > **Latest validated project:** [UV-K1 Space Tweety + Smart Mic SM2 SAFE](uv-k1-universal-multiboot/releases/TW3-SM2/README.md)  
 > Hardware-tested on a physical UV-K1. Normal boot, Smart Mic transmit leveling, Space Tweety, and Multiboot operation were confirmed.
 
+## Latest Windows build: UV-K1 Emulator V30 RC
+
+**December 5, 2026 — portable release candidate assembled.** Build `UVK1_V30_RC_20261205_152632_402` uses Electron 45.6.1 and includes the existing UV-K1 emulation engine, HyperReal enclosure graphics, and PTT/LED controller code.
+
+| Build verification | Result |
+|---|---|
+| Portable file transfer | 118/118 copied; zero failures |
+| Package size | Approximately 359.57 MB (uncompressed copy report) |
+| Required component SHA-256 comparisons | 12/12 matched source |
+| JavaScript syntax checks | Passed during packaging |
+| Startup smoke test | Process survived initial startup |
+| PTT/TX LED synchronization, blinking, knobs and enclosure | Functional validation pending |
+| Offline operation and remaining regression tests | Not yet fully verified |
+
+**Distribution status:** the Windows portable candidate exists locally; the executable and its supporting runtime files have not yet been uploaded to GitHub. No download is advertised until the package is published. The executable requires its accompanying portable directory; it is not a single self-contained EXE. This is a software emulator, not a hardware firmware release.
+
 ## Featured Projects
 
 | Project | What it does | Status |
 |---|---|---|
+| **UV-K1 Emulator V30 RC** | Portable Windows radio emulator with realistic enclosure and PTT/LED controls under validation | Assembled; startup smoke test passed; binary upload pending |
 | [**WRCX212 APRS DIST v1.6**](wrcx212-aprs-dist/) | UV-K1 144.390 MHz APRS receiver with call sign, miles, coordinates, approximate area and RF-path status on one screen | On-radio demonstrated; binary upload pending |
 | [**UV-K1 CB-40 Multimode (AM/FM/DSB)**](uv-k1-cb40-multimode/) | 40-channel CB frequency plan and planned selectable AM, FM, and DSB receiver application | Documentation published; multimode binary not yet verified |
 | [**Broadcast FM USA 1.1-USA**](broadcast-fm-usa/) | USA FM receiver overlay: 88.1–107.9 MHz, 200 kHz steps, scanning and 48 presets; Labs 6.2.0 | Build/integrity checked; display fix awaiting radio confirmation |
