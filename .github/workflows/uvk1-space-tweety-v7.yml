@@ -1,0 +1,52 @@
+name: UVK1 Space Tweety v7
+on:
+  push:
+    branches: [uvk1-space-tweety-v7]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: armel/uv-k1-k5v3-firmware-custom
+          ref: v7.0.0
+      - name: Integrate original chirps
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('App/driver/bk4829.c')
+          s = p.read_text()
+          a = s.index('static void BK4819_PlayRogerNormal(')
+          b = s.index('\nvoid BK4819_PlayRogerMDC(', a)
+          t = s[a:b]
+          assert t.count('BK4819_PlayToneRaw(tone2_Hz, 80);') == 1
+          t = t.replace('const uint32_t tone1_Hz = 1540;', 'const uint32_t tone1_Hz = 2850;').replace('const uint32_t tone2_Hz = 1310;', 'const uint32_t tone2_Hz = 4100;')
+          t = t.replace('SYSTEM_DelayMs(80);', 'SYSTEM_DelayMs(28);')
+          notes = [(4100,26,12),(3300,24,10),(4550,30,13),(3650,24,10),(4350,28,12),(3100,26,10),(4650,32,13),(3800,26,10),(4450,40,14)]
+          code = '\n    '.join(f'SYSTEM_DelayMs({g});\n    BK4819_PlayToneRaw({f}, {d});' for f,d,g in notes)
+          t = t.replace('BK4819_PlayToneRaw(tone2_Hz, 80);', code)
+          t = t.replace('        const uint32_t tone2_Hz = 700;\n','').replace('        const uint32_t tone2_Hz = 4100;\n','')
+          p.write_text(s[:a]+t+s[b:])
+          PY
+          git diff --check
+          git diff
+      - name: Build Fusion with upstream Docker toolchain
+        run: |
+          chmod +x compile-firmware.sh
+          ./compile-firmware.sh Fusion
+      - name: Collect firmware
+        run: |
+          mkdir -p output
+          find build -type f -name '*.bin' -print
+          cp build/*/*.bin output/
+          cd output
+          sha256sum *.bin > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WRCX212-Fusion-v7-Space-Tweety-test
+          path: output/
+          if-no-files-found: error
