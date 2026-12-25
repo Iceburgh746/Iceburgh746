@@ -246,8 +246,8 @@ static int transmit_recording(void)
     if(rc==0){A.echoes++;return 0;}
     return rc==1?-3:-4;
 }
-static int get_arm(void){init();return A.armed!=0;}
-static void set_arm(int on)
+static int par_get(void){init();return A.armed!=0;}
+static void par_set(int on)
 {
     init();
     if(!on){disarm();return;}
@@ -261,7 +261,7 @@ static void set_arm(int on)
     }
 }
 static const struct krk_opt par_opt={
-    .title="Analog Parrot",.labels=krk_offon_labels,.n=2,.get=get_arm,.set=set_arm
+    .title="Analog Parrot",.labels=krk_offon_labels,.n=2,.get=par_get,.set=par_set
 };
 const struct krk_screen krk_parrot_arm_screen={
     .label="Analog Parrot",.opt=&par_opt,
