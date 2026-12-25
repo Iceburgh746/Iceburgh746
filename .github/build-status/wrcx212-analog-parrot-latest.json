@@ -1,11 +1,11 @@
 {
   "project": "WRCX212 Kraken Analog Parrot",
-  "run_url": "https://github.com/Iceburgh746/Iceburgh746/actions/runs/51803300734",
-  "source_commit": "7ecce19ed342cb5ad6fd8d39ab67b5822b225f88",
+  "run_url": "https://github.com/Iceburgh746/Iceburgh746/actions/runs/51853038908",
+  "source_commit": "ef6765016bc068c3b1b559e72a303e08eb4c7d56",
   "source_validation": "success",
   "firmware_build_and_qemu": "failure",
   "hardware_tested": false,
   "radio_flashed": false,
   "flash_ready": false,
-  "recorded_at_utc": "2026-12-25T16:20:34.283240+00:00"
+  "recorded_at_utc": "2026-12-25T23:22:22.314278+00:00"
 }
