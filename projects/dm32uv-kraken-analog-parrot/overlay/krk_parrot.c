@@ -260,11 +260,11 @@ static void set_arm(int on)
         A.last_sw=FM_ADDR_SW&3u;
     }
 }
-static const struct krk_opt arm_opt={
+static const struct krk_opt par_opt={
     .title="Analog Parrot",.labels=krk_offon_labels,.n=2,.get=get_arm,.set=set_arm
 };
 const struct krk_screen krk_parrot_arm_screen={
-    .label="Analog Parrot",.opt=&arm_opt,
+    .label="Analog Parrot",.opt=&par_opt,
 };
 static void clear_run(void)
 {
