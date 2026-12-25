@@ -19,5 +19,5 @@ jobs:
         run: |
           set -euxo pipefail
           cd projects/dm32uv-kraken-analog-parrot
-          gcc -std=c99 -Wall -Wextra -Werror -fsanitize=address,undefined -o /tmp/ap_voice_tests tests/test_core.c analog_parrot_core.c
+          gcc -std=c99 -Wall -Wextra -Werror -fsanitize=address,undefined -I . -o /tmp/ap_voice_tests tests/test_core.c analog_parrot_core.c
           /tmp/ap_voice_tests
