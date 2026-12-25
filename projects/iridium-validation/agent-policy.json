@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "project": "WRCX212 IRIDIUM PRO",
+  "mode": "proposal_only",
+  "max_repair_attempts": 5,
+  "require_isolated_branch": true,
+  "require_review_before_merge": true,
+  "require_host_tests": true,
+  "require_target_build": true,
+  "require_qemu": true,
+  "require_authenticated_evidence": true,
+  "require_power_audit": true,
+  "allow_rf_power_changes": false,
+  "allow_test_bypass": false,
+  "allow_radio_flash": false,
+  "allow_secret_access": false,
+  "allow_release_without_qualification": false,
+  "api_budget_usd": 0,
+  "enabled": false
+}
