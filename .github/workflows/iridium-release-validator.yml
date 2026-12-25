@@ -1,0 +1,45 @@
+name: IRIDIUM release evidence validator
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["WRCX212 Analog Parrot - autonomous source and build checks"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate upstream run evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$RUN_ID" ]]; then
+            RUN_ID=$(gh api "repos/$REPO/actions/workflows/wrcx212-analog-parrot-cloud.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          gh api "repos/$REPO/actions/runs/$RUN_ID" > run.json
+          gh api --paginate --slurp "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
+          python3 - <<'PY'
+          import json, os
+          run=json.load(open("run.json"))
+          jobs=[j for page in json.load(open("jobs.json")) for j in page["jobs"]]
+          def passed(name):
+              return any(j["name"]==name and j["conclusion"]=="success" for j in jobs)
+          host=passed("Apply overlay and run host checks")
+          target=passed("Full Kraken toolchain and QEMU")
+          report={"source_commit":run["head_sha"],"run_url":run["html_url"],
+                  "host_passed":host,"target_and_qemu_passed":target,
+                  "foundation_passed":host and target and run["conclusion"]=="success",
+                  "iridium_integration_verified":False,"rf_power_audit_verified":False,
+                  "hardware_tested":False,"flash_ready":False}
+          print(json.dumps(report,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## IRIDIUM evidence gate\n\n```json\n"+json.dumps(report,indent=2)+"\n```\n")
+          if not report["foundation_passed"]:
+              raise SystemExit("Foundation validation failed or incomplete")
+          PY
